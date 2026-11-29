@@ -1,0 +1,190 @@
+/* Sân khấu anime v17 */
+.av2 .stg-world{position:absolute;inset:0;transition:transform .9s cubic-bezier(.4,.1,.2,1);transform-origin:50% 70%}
+.a2{position:absolute;bottom:3%;height:72%;aspect-ratio:120/256;transform:translateX(-50%);opacity:0;transition:opacity .35s,filter .4s;filter:brightness(.94) saturate(.9);z-index:1;pointer-events:none}
+.a2.kid{height:58%}
+.a2.pet{height:34%;aspect-ratio:120/140}
+.a2.in{opacity:1}
+.a2.talk{filter:none;z-index:3}
+.a2-in{width:100%;height:100%}
+.a2 .fig{width:100%;height:100%;overflow:visible;display:block}
+.a2 .tag{position:absolute;left:50%;bottom:-1%;transform:translateX(-50%);background:#fff;border-radius:99px;padding:1px 9px;font:800 11px var(--f-ui);box-shadow:0 0 0 2px #ffc1da;white-space:nowrap;opacity:.92}
+.a2.talk .tag{background:#f0659f;color:#fff;box-shadow:0 0 0 2px #fff}
+/* đi lại */
+.a2{transition:left 1s cubic-bezier(.45,.05,.4,1),translate .6s cubic-bezier(.3,1.3,.5,1),opacity .35s,filter .4s}
+.a2.walk .lgL,.a2.walk .armRo,.a2.trv .lgL,.a2.trv .armRo{animation:stepA .25s ease-in-out infinite alternate}
+.a2.walk .lgR,.a2.walk .armLo,.a2.trv .lgR,.a2.trv .armLo{animation:stepB .25s ease-in-out infinite alternate}
+.a2.walk .figw,.a2.trv .figw{animation:hopw .25s ease-in-out infinite alternate}
+.a2.walk .a2-in{rotate:calc(var(--wd,1) * 3deg)}
+.a2.pet.walk .figw{animation:hopw .18s ease-in-out infinite alternate}
+@keyframes stepA{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes stepB{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+@keyframes hopw{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.a2.pet{z-index:2}
+.a2.talk{z-index:4}
+/* thở, chớp mắt */
+.a2 .figw{transform-origin:60px 250px;animation:breathe 3.2s ease-in-out infinite var(--bd,0s)}
+.a2.pet .figw{transform-origin:60px 134px}
+@keyframes breathe{25%{transform:rotate(.9deg) scale(1.006,1.011)}50%{transform:scale(1.012,1.022)}75%{transform:rotate(-.9deg) scale(1.006,1.011)}}
+.a2 .eye,.a2 .iris,.a2 .eyh,.a2 [class^=mo-],.a2 .brL,.a2 .brR{transform-box:fill-box;transform-origin:center}
+.a2 .eye{animation:blink 4.8s infinite var(--bd,0s)}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.a2 .eyh,.a2 .mo-o,.a2 .mo-s,.a2 .mo-h{opacity:0}
+.a2 .facef{transform:translateX(var(--lk,0));transition:transform .5s}
+/* tay chân */
+.a2 .armR{transform:rotate(var(--aR,-6deg));transition:transform .45s cubic-bezier(.3,1.45,.5,1)}
+.a2 .armL{transform:rotate(var(--aL,6deg));transition:transform .45s cubic-bezier(.3,1.45,.5,1)}
+.a2 .foreR{transform:rotate(var(--fR,4deg));transition:transform .45s cubic-bezier(.3,1.45,.5,1) .05s}
+.a2 .foreL{transform:rotate(var(--fL,-4deg));transition:transform .45s cubic-bezier(.3,1.45,.5,1) .05s}
+.a2.og-R .foreRo,.a2.og-L .foreLo{animation:gest .75s ease-in-out infinite alternate}
+.a2.og-R .armRo,.a2.og-L .armLo{animation:gest2 1.5s ease-in-out infinite alternate}
+@keyframes gest{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes gest2{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.a2.ow-R .foreRo,.a2.ow-L .foreLo{animation:wavei .26s ease-in-out infinite alternate}
+@keyframes wavei{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.a2.pet.ow-R .armR,.a2.pet.ow-L .armL{animation:pawwave .3s ease-in-out infinite alternate}
+@keyframes pawwave{from{transform:rotate(-70deg)}to{transform:rotate(-100deg)}}
+.a2.pet.ow-L .armL{animation-name:pawwaveL}
+@keyframes pawwaveL{from{transform:rotate(70deg)}to{transform:rotate(100deg)}}
+.a2 .tail{animation:tailsw 2.4s ease-in-out infinite alternate var(--bd,0s)}
+@keyframes tailsw{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.a2.talk .tail{animation-duration:.8s}
+/* đầu */
+.a2 .headw{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.a2.in:not(.talk) .headw{animation:nod 3.6s ease-in-out infinite var(--bd,0s)}
+@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:rotate(2deg) translateY(1px)}60%{transform:rotate(-1.5deg)}}
+.a2.p-ask .headw{transform:rotate(var(--tilt,8deg))}
+.a2.p-bow .headw{transform:translateY(7px) rotate(0)}
+.a2.p-bow .figw{animation:bow .9s ease-in-out}
+@keyframes bow{40%{transform:translateY(4px) scaleY(.97)}}
+.a2.p-shy .headw{transform:rotate(calc(var(--tilt,8deg) * -.6)) translateY(2px)}
+.a2.p-laugh .headw{animation:shake .22s ease-in-out infinite alternate}
+@keyframes shake{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.a2.talk:not(.done) .fig{animation:talkb .5s ease-in-out infinite alternate}
+@keyframes talkb{to{transform:translateY(-1.2%)}}
+.a2.jump .a2-in{animation:jump .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jump{30%{transform:translateY(-12%) scaleY(1.04)}60%{transform:translateY(0) scaleY(.95)}100%{transform:none}}
+.a2.flinch .a2-in{animation:flinch .5s ease-out}
+@keyframes flinch{30%{transform:translateY(-4%) rotate(-3deg)}}
+/* nét mặt */
+.a2.talk:not(.done) .mo-c{opacity:0}
+.a2.talk:not(.done) .mo-o{opacity:1;animation:yap .2s ease-in-out infinite alternate}
+@keyframes yap{from{transform:scaleY(.3)}to{transform:scaleY(1.05)}}
+.a2.e-happy .eye{opacity:0;animation:none}
+.a2.e-happy .eyh{opacity:1}
+.a2.e-happy.talk .mo-o{opacity:0;animation:none}
+.a2.e-happy.talk .mo-c{opacity:0}
+.a2.e-happy.talk .mo-h{opacity:1;animation:yap .24s ease-in-out infinite alternate}
+.a2.e-happy.talk.done .mo-h{animation:none}
+.a2.e-shock .iris{transform:scale(.62)}
+.a2.e-shock .brL,.a2.e-shock .brR{transform:translateY(-1.6px)}
+.a2.e-shock.talk .mo-o{opacity:0;animation:none}
+.a2.e-shock.talk .mo-c{opacity:0}
+.a2.e-shock.talk .mo-s{opacity:1;animation:yap .3s ease-in-out infinite alternate}
+.a2.e-sad .brL{transform:rotate(-14deg) translateY(.6px)}
+.a2.e-sad .brR{transform:rotate(14deg) translateY(.6px)}
+.a2.e-happy .blush ellipse,.a2.p-love .blush ellipse{opacity:.75}
+/* dấu cảm xúc trên đầu */
+.a2-mark{position:absolute;top:-6%;left:72%;font:900 clamp(16px,3vw,30px)/1 var(--f-head);color:#f0659f;opacity:0;pointer-events:none;text-shadow:0 0 0 #fff,2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff}
+.a2.pet .a2-mark{top:-22%}
+.a2-mark.on{animation:mkpop .5s cubic-bezier(.3,1.8,.5,1) forwards,mkbob 1.2s ease-in-out .5s infinite alternate}
+.mk-ex{color:#e8455d!important;font-size:clamp(22px,4vw,40px)!important}
+.mk-q{color:#5b7fc7!important}
+.mk-heart{color:#ff5a8a!important}
+.mk-note{color:#7a5fa8!important}
+.mk-star{color:#f5a623!important}
+.mk-drop{width:clamp(10px,1.6vw,16px);height:clamp(14px,2.2vw,22px);background:#8fd0ff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:polygon(50% 0,100% 62%,92% 85%,70% 100%,30% 100%,8% 85%,0 62%);box-shadow:inset -3px -3px 0 rgba(60,120,200,.35);top:6%!important;left:70%!important}
+@keyframes mkpop{from{opacity:0;transform:scale(.2) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes mkbob{to{transform:translateY(-6px)}}
+/* hiệu ứng tia anime, rung màn hình */
+.fx-burst{position:absolute;inset:-20%;pointer-events:none;z-index:2;opacity:0;background:repeating-conic-gradient(from 0deg at var(--bx,50%) 55%,transparent 0 5deg,rgba(255,255,255,.75) 5deg 6.5deg);-webkit-mask:radial-gradient(circle at var(--bx,50%) 55%,transparent 22%,#000 60%);mask:radial-gradient(circle at var(--bx,50%) 55%,transparent 22%,#000 60%)}
+.fx-burst.on{animation:burst 1.1s ease-out}
+@keyframes burst{0%{opacity:0;transform:scale(1.2)}20%{opacity:1}100%{opacity:0;transform:scale(1) rotate(4deg)}}
+.stg-view.shake{animation:vshake .4s}
+@keyframes vshake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+/* đồ vật */
+.props{position:absolute;inset:0;pointer-events:none;z-index:5}
+.prop{position:absolute;bottom:36%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;animation:propin .5s cubic-bezier(.3,1.7,.5,1) var(--pd,0s) both,propbob 1.6s ease-in-out calc(var(--pd,0s) + .5s) infinite alternate}
+.prop.low{bottom:16%}
+.prop .pe{display:grid;place-items:center;width:clamp(40px,7vw,68px);height:clamp(40px,7vw,68px);border-radius:50%;background:#fff;box-shadow:0 0 0 3px #5b3a4a,0 6px 0 rgba(91,58,74,.2);font-size:clamp(24px,4.4vw,44px);line-height:1}
+.prop .pw{margin-top:5px;background:#fff8d6;border-radius:8px;padding:0 6px;font:700 clamp(11px,1.5vw,14px) var(--f-zh,sans-serif);box-shadow:0 0 0 2px #e8c36a}
+.prop.think{bottom:70%}
+.prop.think .pe{border-radius:46% 54% 50% 50%/55% 50% 50% 45%;box-shadow:0 0 0 3px #8a7a9a,0 0 0 9px rgba(255,255,255,.7)}
+.prop.think::after{content:"";position:absolute;bottom:-14px;left:30%;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #8a7a9a,-10px 14px 0 -2px #fff,-10px 14px 0 0 #8a7a9a}
+.prop.bye{animation:propout .35s ease-in forwards}
+@keyframes propin{from{opacity:0;transform:translateX(-50%) scale(.2) translateY(30px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes propbob{to{transform:translateX(-50%) translateY(-6px) rotate(4deg)}}
+@keyframes propout{to{opacity:0;transform:translateX(-50%) scale(.5)}}
+/* bóng thoại */
+.bb-slot{position:absolute;inset:0;pointer-events:none;z-index:4}
+.bb2{position:absolute;top:3%;max-width:min(62%,560px);background:#fff;border-radius:20px;padding:8px 16px 9px;box-shadow:0 0 0 3px #5b3a4a,0 7px 0 rgba(91,58,74,.22);text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.bb2.spiky{box-shadow:0 0 0 3px #e8455d,0 7px 0 rgba(232,69,93,.25);background:#fff8f2}
+.bb2 .bwho{font:800 11px var(--f-ui);color:#f0659f;margin-bottom:1px}
+.bb2 .hz{font-size:clamp(16px,2.6vw,26px);line-height:1.35}
+.bb2 .bpy{color:#8a6a7a;font-size:clamp(11px,1.5vw,14px);margin-top:1px}
+.bb-tail{position:absolute;bottom:-13px;width:18px;height:14px;transform:translateX(-50%);background:#5b3a4a;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bb-tail::after{content:"";position:absolute;left:3px;top:-1px;width:12px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bb2.spiky .bb-tail{background:#e8455d}.bb2.spiky .bb-tail::after{background:#fff8f2}
+.crowd .a2{height:62%}.crowd .a2.kid{height:52%}.crowd .a2.pet{height:30%}
+@media (max-width:600px){.a2{height:66%}.a2.kid{height:54%}.a2.pet{height:32%}.bb2{max-width:78%;padding:6px 12px}.a2 .tag{font-size:10px;padding:0 6px}}
+@media (prefers-reduced-motion:reduce){.a2 *,.a2,.fx-burst,.stg-view{animation:none!important;transition:none!important}}
+
+/* chuyển cảnh */
+.bgs,.trav{position:absolute;inset:0}
+.traveling .bgs{animation:bgout .7s ease-in forwards}
+@keyframes bgout{to{transform:translateX(-30%);opacity:0}}
+.trav{animation:travin .7s ease-out both;overflow:hidden}
+.trav.out{animation:travout .7s ease-in forwards}
+@keyframes travin{from{transform:translateX(40%);opacity:0}to{transform:none;opacity:1}}
+@keyframes travout{to{transform:translateX(-30%);opacity:0}}
+.trav .tr-far{animation:trscroll 6s linear infinite}
+.trav .tr-near{animation:trscroll 2.2s linear infinite}
+.trav .tr-road{animation:trroad .9s linear infinite}
+@keyframes trscroll{to{transform:translateX(-800px)}}
+@keyframes trroad{to{transform:translateX(-160px)}}
+.loc-card{position:absolute;left:12px;bottom:12px;z-index:6;display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:5px 12px 5px 8px;box-shadow:0 0 0 3px #5b3a4a,0 5px 0 rgba(91,58,74,.2);animation:locin .5s cubic-bezier(.3,1.6,.5,1),locout .6s ease-in 3.2s forwards;pointer-events:none}
+.loc-card span{font-size:22px}.loc-card b{font:800 16px var(--f-zh,sans-serif)}.loc-card small{color:#8a6a7a;font-weight:700}
+@keyframes locin{from{opacity:0;transform:translateX(-30px)}}
+@keyframes locout{to{opacity:0;transform:translateY(10px)}}
+/* phim thuyết minh lịch sử */
+.doc-view{background:#fff4e4}
+.dart-wrap,.dart-wrap>*{position:absolute;inset:0}
+.dart-wrap svg{width:100%;height:100%}
+.dart-wrap{animation:dfade .7s ease-out}
+.dart-wrap>*{animation:kenb 14s ease-out forwards}
+@keyframes dfade{from{opacity:0;transform:translateX(4%)}}
+@keyframes kenb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.dscene.dusk{filter:sepia(.35) saturate(1.2) brightness(.82) hue-rotate(-12deg)}
+.doc-h{position:absolute;left:12px;top:12px;z-index:3;max-width:80%;background:#fff;border-radius:14px;padding:6px 14px;font:800 clamp(14px,2.2vw,20px) var(--f-head);box-shadow:0 0 0 3px #5b3a4a,0 5px 0 rgba(91,58,74,.2);animation:locin .6s cubic-bezier(.3,1.6,.5,1)}
+.doc-h span{display:inline-block;margin-right:8px;color:#f0659f;font-size:.8em}
+.doc-sub{font-size:15px;line-height:1.55}
+.doc-sub .dzh{font-size:clamp(17px,2.4vw,23px);line-height:1.6}.doc-sub .dpy2{color:#8a6a7a;font-size:13.5px}.doc-sub .dvi{margin-top:4px;color:#5b3a4a}
+.doc-h b{font-weight:800}.doc-h small{display:block;font:600 12px var(--f-ui);color:#8a6a7a}
+.dkws{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dkw{display:flex;align-items:baseline;gap:6px;border:0;background:#fff3d6;border-radius:10px;padding:3px 10px;box-shadow:0 0 0 2px #e8c36a;cursor:pointer;font:inherit}.dkw b{font-size:16px}.dkw small{color:#8a6a7a}.dkw:hover{background:#ffe8b0}
+.doc-dots{display:inline-flex;gap:5px}.doc-dots i{width:9px;height:9px;border-radius:50%;background:#f3d2e2}.doc-dots i.on{background:#f0659f;transform:scale(1.3)}.doc-dots i.past{background:#f7a8c8}
+.doc-note{padding:0 16px 12px}
+.doc-btn{background:linear-gradient(135deg,#2f5fa8,#2fa6c9)!important;color:#fff!important}
+.rt{animation:rtdraw 3s ease-out .3s forwards}
+@keyframes rtdraw{to{stroke-dashoffset:0}}
+.rtp{opacity:0;animation:mkpop .5s cubic-bezier(.3,1.8,.5,1) forwards}
+.rel{opacity:0;animation:relin .6s ease-out forwards}
+@keyframes relin{from{opacity:0;transform:translateX(-30px)}to{opacity:1}}
+.calarc{animation:rtdraw 4s ease-in-out .3s forwards}
+.orbit{animation:orbit 4s ease-in-out .3s forwards}
+@keyframes orbit{to{transform:rotate(357deg)}}
+.drift{animation:drift2 5s ease-in-out .5s infinite alternate}
+@keyframes drift2{to{transform:translateX(-170px)}}
+.hs{opacity:0;animation:mkpop .5s cubic-bezier(.3,1.8,.5,1) forwards}.hs:nth-child(3){animation-delay:.3s}.hs:nth-child(4){animation-delay:.6s}.hs:nth-child(5){animation-delay:.9s}.hs:nth-child(6){animation-delay:1.2s}.hs:nth-child(7){animation-delay:1.5s}
+.carpet{transform-origin:400px 225px;animation:unroll 1.4s cubic-bezier(.3,1.2,.5,1)}
+@keyframes unroll{from{transform:scaleY(.05)}}
+.tl-cat{animation:tlcat 2.4s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes tlcat{from{transform:translateX(60px)}to{transform:translateX(var(--tx))}}
+.tl-on{animation:mkbob 1s ease-in-out infinite alternate}
+.dxj .dxj-figs{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:6%;padding-bottom:3%}
+.dxj-f{position:relative;height:80%;aspect-ratio:120/256;display:flex;flex-direction:column;align-items:center;animation:mkpop .6s cubic-bezier(.3,1.6,.5,1)}
+.dxj-f.pet{height:36%;aspect-ratio:120/140;animation-delay:.3s;animation-fill-mode:both}
+.dxj-f .fig{width:100%;height:100%;overflow:visible}
+.dxj-f b{position:absolute;bottom:-4px;background:#fff;border-radius:99px;padding:0 10px;font:800 13px var(--f-zh,sans-serif);box-shadow:0 0 0 2px #ffc1da}
+.dxj-f small{position:absolute;bottom:-22px;color:#fff;font-weight:800;text-shadow:0 1px 2px #000}
+.dxj-f .figw{animation:breathe 3.2s ease-in-out infinite}.dxj-f .tail{animation:tailsw 1.4s ease-in-out infinite alternate}.dxj-f .eye{animation:blink 4s infinite}
+.bio-btn{background:linear-gradient(135deg,#f5a54a,#f0659f)!important;color:#fff!important}
+.dscene .dxj-figs.one{display:flex;align-items:flex-end;padding-bottom:4%;justify-content:flex-start;padding-left:14%;position:absolute;inset:0}.dscene .dxj-f{height:70%}.dscene .dxj-f.pet{height:32%}
