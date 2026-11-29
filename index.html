@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese Learning Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Nunito:wght@400;600;700;800&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="kawaii.css">
+<link rel="stylesheet" href="i18n.css">
+<link rel="stylesheet" href="mono2.css">
+<link rel="stylesheet" href="anime.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="14"/><feGaussianBlur stdDeviation="1.4"/></filter>
+    <radialGradient id="catBody" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f6b46c"/><stop offset=".7" stop-color="#e5883c"/><stop offset="1" stop-color="#cf6d26"/></radialGradient>
+    <radialGradient id="catBelly" cx="50%" cy="35%" r="65%"><stop offset="0" stop-color="#fff6ea"/><stop offset="1" stop-color="#f6dcbc"/></radialGradient>
+    <radialGradient id="leafG" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#7fa691"/><stop offset=".6" stop-color="#5b8a78"/><stop offset="1" stop-color="#3f6b5d"/></radialGradient>
+    <radialGradient id="petalG" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#fff4f2"/><stop offset=".55" stop-color="#f3c3c6"/><stop offset="1" stop-color="#d9798a"/></radialGradient>
+    <linearGradient id="koiG" x1="0" x2="1"><stop offset="0" stop-color="#f2a35a"/><stop offset="1" stop-color="#d9532b"/></linearGradient>
+    <symbol id="lotus" viewBox="0 0 200 200">
+      <g filter="url(#wash)">
+        <ellipse cx="100" cy="150" rx="92" ry="34" fill="url(#leafG)" opacity=".85"/>
+        <path d="M100 150 L30 140 M100 150 L60 122 M100 150 L140 124 M100 150 L172 142 M100 150 L100 182" stroke="#2f5348" stroke-width="1.2" opacity=".5"/>
+      </g>
+      <g filter="url(#wc)">
+        <path d="M100 138 C70 128 52 96 62 70 C84 82 96 108 100 138Z" fill="url(#petalG)"/>
+        <path d="M100 138 C130 128 148 96 138 70 C116 82 104 108 100 138Z" fill="url(#petalG)"/>
+        <path d="M100 136 C82 112 82 70 100 44 C118 70 118 112 100 136Z" fill="url(#petalG)"/>
+        <path d="M100 138 C74 140 46 128 36 108 C62 104 86 118 100 138Z" fill="url(#petalG)" opacity=".9"/>
+        <path d="M100 138 C126 140 154 128 164 108 C138 104 114 118 100 138Z" fill="url(#petalG)" opacity=".9"/>
+        <ellipse cx="100" cy="122" rx="10" ry="5" fill="#e3b54a"/>
+      </g>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 200 200">
+      <g filter="url(#wash)"><circle cx="100" cy="100" r="88" fill="url(#leafG)"/><path d="M100 100 L100 12 M100 100 L176 58 M100 100 L182 128 M100 100 L118 186 M100 100 L40 176 M100 100 L14 112 M100 100 L34 36" stroke="#2f5348" stroke-width="1.4" opacity=".45"/></g>
+    </symbol>
+    <symbol id="koi" viewBox="0 0 120 60">
+      <g filter="url(#wc)">
+        <path d="M14 30 C30 12 64 10 86 26 C64 44 32 46 14 30Z" fill="url(#koiG)"/>
+        <path d="M84 27 C96 16 108 12 116 10 C110 22 110 34 116 48 C106 44 96 38 84 31Z" fill="#e88a49" opacity=".85"/>
+        <path d="M40 22 C46 18 54 18 58 24 C52 28 46 28 40 22Z" fill="#fff4ea" opacity=".9"/>
+        <path d="M52 40 C58 46 62 50 64 54 C56 52 50 48 46 42Z" fill="#e88a49" opacity=".8"/>
+        <circle cx="22" cy="27" r="2" fill="#2b2118"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<div id="app">
+  <aside id="side">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="brand"><span id="brandcat"></span><div><b>Chinese Learning Hub</b><span>新HSK教程 · cùng mèo Tiểu Quất</span></div><span class="seal" aria-hidden="true">中<br>文<br>学<br>堂</span></div>
+    <div id="lv"></div>
+    <nav id="nav" aria-label="Điều hướng chính"></nav>
+    <div id="caps"></div>
+    <svg class="pond" viewBox="0 0 252 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <ellipse cx="126" cy="92" rx="150" ry="22" fill="#9cc0bb" opacity=".22"/>
+      <use href="#leaf" x="-14" y="44" width="78" height="56"/>
+      <use href="#leaf" x="150" y="50" width="96" height="60" opacity=".85"/>
+      <use href="#lotus" x="160" y="0" width="70" height="70"/>
+      <use href="#koi" x="70" y="66" width="56" height="26" opacity=".8"/>
+      <path d="M40 80 q20 -6 40 0 M150 88 q16 -5 32 0" stroke="#7da7a2" stroke-width="1.2" fill="none" opacity=".6"/>
+    </svg>
+  </aside>
+  <div id="wrap">
+    <header id="top"><button class="btn" id="menu" data-a="menu" aria-label="Mở menu">☰</button><b id="ttl"></b><button class="btn sm" id="pybtn" data-a="togglePy"></button></header>
+    <main id="main"></main>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="data5.js"></script>
+<script src="data6.js"></script>
+<script src="data7.js"></script><script src="data8.js"></script>
+<script src="data9.js"></script><script src="data10.js"></script><script src="data11.js"></script><script src="data12.js"></script><script src="data13.js"></script>
+<script src="data14.js"></script><script src="wordan.js"></script><script src="app.js"></script><script src="mytext.js"></script><script src="ocr.js"></script><script src="write.js"></script>
+<script src="play.js"></script><script src="theme.js"></script>
+<script src="i18n_dict.js"></script><script src="i18n.js"></script><script src="mono2.js"></script><script src="anime.js"></script><script src="docs_zh.js"></script><script src="history.js"></script><script src="history2.js"></script><script src="history3.js"></script><script src="history4.js"></script><script src="history5.js"></script><script src="layout.js"></script><script src="cloud.js"></script><script src="series.js"></script><script src="sheet.js"></script>
+<script src="mood.js"></script>
+<script src="syl.js"></script>
+</body>
+</html>
